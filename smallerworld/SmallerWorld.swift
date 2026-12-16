@@ -3,9 +3,14 @@ import Foundation
 enum SmallerWorld {
     static var domain: String {
         #if DEBUG
-            "kaibook.itskai.me"
+            guard let host = Bundle.main.object(forInfoDictionaryKey: "DevelopmentHost") as? String,
+                !host.isEmpty, host != "localhost"
+            else {
+                fatalError("Missing DEV_HOST. Run `mise run setup:ios` in the Rails checkout and rebuild the app.")
+            }
+            return host
         #else
-            "smallerworld.club"
+            return "smallerworld.club"
         #endif
     }
 
