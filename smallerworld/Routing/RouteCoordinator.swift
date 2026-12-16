@@ -19,6 +19,7 @@ import os
 final class RouteCoordinator: NSObject {
     var targetURL: URL?
     var lastErroredURL: URL?
+    private var initialPageTimeout: DispatchWorkItem?
     let launchOverlay = LaunchOverlay()
     private lazy var navigator = Navigator(
         configuration: .init(
@@ -45,11 +46,14 @@ final class RouteCoordinator: NSObject {
     }
 
     func start() {
+        if let initialPageTimeout {
+            DispatchQueue.main.asyncAfter(deadline: .now() + LaunchOverlay.timeout, execute: initialPageTimeout)
+        }
         navigator.start()
     }
 
-    /// Records the initial route target from a cold start, without routing —
-    /// routing kicks off once the first page finishes in `requestDidFinish`.
+    /// Records the launch target. Notifications wait for the first page to
+    /// render before starting another visit through the navigator.
     func prepareColdStart(_ connectionOptions: UIScene.ConnectionOptions) {
         if let userActivity = connectionOptions.userActivities.first,
             userActivity.activityType == NSUserActivityTypeBrowsingWeb,
@@ -63,6 +67,9 @@ final class RouteCoordinator: NSObject {
             let incomingURL = notificationTargetURL(response.notification)
         {
             targetURL = incomingURL
+            waitForInitialPage { [weak self] in
+                self?.routeTowardsTargetURL()
+            }
             Log.routing.debug(
                 "Cold start from notification tap with target: \(incomingURL.absoluteString, privacy: .public)"
             )
@@ -82,6 +89,37 @@ final class RouteCoordinator: NSObject {
         routeTowardsTargetURL()
     }
 
+    @discardableResult
+    func waitForInitialPage(then route: @escaping () -> Void) -> DispatchWorkItem {
+        let timeout = DispatchWorkItem { [weak self] in
+            guard let self, initialPageTimeout != nil else { return }
+            endInitialPageWait()
+            route()
+        }
+        initialPageTimeout = timeout
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(routeAfterInitialPageLoad), name: .pageLoadComplete, object: nil
+        )
+        return timeout
+    }
+
+    @objc private func routeAfterInitialPageLoad() {
+        initialPageTimeout?.perform()
+    }
+
+    func initialPageLoadFailed() {
+        guard initialPageTimeout != nil else { return }
+        endInitialPageWait()
+        // Leave the error visible and don't replay the tap during a later visit.
+        targetURL = nil
+    }
+
+    private func endInitialPageWait() {
+        NotificationCenter.default.removeObserver(self, name: .pageLoadComplete, object: nil)
+        initialPageTimeout?.cancel()
+        initialPageTimeout = nil
+    }
+
     // MARK: Routing
 
     // Does an incremental route towards the target URL.
@@ -94,7 +132,7 @@ final class RouteCoordinator: NSObject {
     // window causes us to keep re-picking the same intermediate hop and burn
     // cancelled visits until it catches up. See docs/hotwire-native-ios.md.
     func routeTowardsTargetURL(currentURL overrideCurrentURL: URL? = nil) {
-        guard let targetURL else { return }
+        guard initialPageTimeout == nil, let targetURL else { return }
 
         // Present SFSafariViewController if targetURL is external.
         if !SmallerWorld.isAppURL(targetURL) {
@@ -169,6 +207,6 @@ final class RouteCoordinator: NSObject {
         guard let targetString = userInfo["target_url"] as? String else {
             return nil
         }
-        return URL(string: targetString, relativeTo: SmallerWorld.baseURL)
+        return URL(string: targetString, relativeTo: SmallerWorld.baseURL)?.absoluteURL
     }
 }

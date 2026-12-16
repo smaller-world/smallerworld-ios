@@ -31,7 +31,7 @@ enum SmallerWorld {
     }
 
     static var homeURL: URL {
-        baseURL.appendingPathComponent("home")
+        baseURL.appendingPathComponent("worlds")
     }
 
     static var pathConfigurationURL: URL {

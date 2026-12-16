@@ -19,7 +19,7 @@ final class LaunchOverlay {
     /// How long to hold the overlay before assuming the page will never report
     /// in. Generous on purpose: a slow cold start on a bad network is normal,
     /// and expiring early reintroduces the flash we're trying to suppress.
-    private static let timeout: TimeInterval = 10
+    static let timeout: TimeInterval = 10
 
     private static let fadeDuration: TimeInterval = 0.3
 

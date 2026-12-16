@@ -12,16 +12,15 @@ enum RouteResolver {
     /// Returns the cumulative path at each routable depth along `url`,
     /// skipping any depth whose cumulative path is marked `"unroutable": true`
     /// in the path configuration. `nil` and any URL whose path resolves to
-    /// `"presentation": "replace_root"` (e.g. `/home`, `/session/new`) both
+    /// `"presentation": "replace_root"` (e.g. `/worlds`, `/session/new`) both
     /// return `[]` — these collapse to the nav root.
     ///
-    /// Examples (with `/worlds` and `/world_key_grants` marked unroutable):
+    /// Examples (with `/worlds` as root and `/world_key_grants` unroutable):
     /// - nil                            => []
-    /// - /home                          => []
+    /// - /worlds                        => []
     /// - /worlds/asdf-12-23             => ["/worlds/asdf-12-23"]
     /// - /worlds/asdf-12-23/keys        => ["/worlds/asdf-12-23", "/worlds/asdf-12-23/keys"]
     /// - /world_key_grants/TOKEN        => ["/world_key_grants/TOKEN"]
-    /// - /worlds                        => ["/worlds"] (unroutable but nowhere to escalate to)
     static func segments(of url: URL?) -> [String] {
         guard let url else { return [] }
         if isRootPath(url) { return [] }
@@ -51,11 +50,11 @@ enum RouteResolver {
     /// The caller decides whether to push or pop based on whether the returned
     /// URL is already present in the navigation stack.
     ///
-    /// Examples (with /home as root, /worlds unroutable):
-    /// - from: /worlds/jordana        to: /home                => /home
-    /// - from: /worlds/jordana        to: /worlds/freddy       => /home
+    /// Examples (with /worlds as root):
+    /// - from: /worlds/jordana        to: /worlds             => /worlds
+    /// - from: /worlds/jordana        to: /worlds/freddy       => /worlds
     /// - from: /worlds/jordana/keys   to: /worlds/jordana      => /worlds/jordana
-    /// - from: /home                  to: /worlds/jordana      => /worlds/jordana
+    /// - from: /worlds               to: /worlds/jordana      => /worlds/jordana
     /// - from: /worlds/freddy         to: /worlds/freddy/keys  => /worlds/freddy/keys
     static func nextURL(from: URL?, to: URL) -> URL {
         let fromSegs = segments(of: from)
@@ -69,9 +68,12 @@ enum RouteResolver {
 
         if prefixCount == fromSegs.count {
             // Advancing toward `to` (or already there).
-            if prefixCount == toSegs.count { return to }
+            if prefixCount >= toSegs.count - 1 { return to }
             return SmallerWorld.url(forPath: toSegs[prefixCount])
         }
+
+        // Preserve the complete URL when the retreat lands on the target.
+        if prefixCount == toSegs.count { return to }
 
         // Retreating to the deepest shared ancestor.
         if prefixCount == 0 {

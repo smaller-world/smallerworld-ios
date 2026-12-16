@@ -2,7 +2,7 @@
   "settings": {},
   "rules": [
     {
-      "patterns": ["^\/home$"],
+      "patterns": ["^\/worlds$"],
       "properties": {
         "presentation": "replace_root"
       }
@@ -11,11 +11,10 @@
       "patterns": [
         "\/new$",
         "\/edit$",
-        "^\/world_key_grants\/.+$",
-        "^\/world_cards\/[\\w-]+\/key_grant$",
         "\/settings$",
         "\/policies$",
-        "\/contact$"
+        "\/contact$",
+        "^\/world_key_grants\/.+$"
       ],
       "properties": {
         "context": "modal",
@@ -54,7 +53,6 @@
     {
       "patterns": [
         "^\/contact$",
-        "^\/world_keys\/[\\w-]+\/edit$",
         "^\/worlds\/[\\w-]+\/post_types/new$",
         "^\/post_types\/[\\w-]+\/edit$"
       ],
@@ -70,12 +68,7 @@
       }
     },
     {
-      "patterns": [
-        "^\/worlds$",
-        "^\/world_key_grants$",
-        "^\/world_cards$",
-        "^\/world_cards\/[\\w-]+$"
-      ],
+      "patterns": ["^\/worlds$", "^\/world_key_grants$", "^\/posts$"],
       "properties": {
         "unroutable": true
       }

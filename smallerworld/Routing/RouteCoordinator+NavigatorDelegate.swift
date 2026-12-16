@@ -6,15 +6,15 @@ extension RouteCoordinator: NavigatorDelegate {
     func handle(proposal: VisitProposal, from navigator: Navigator) -> ProposalResult {
 
         // Never let `action: replace` swap out a `replace_root` page (like
-        // /home) — that strands the user with no way back. This shows up most
+        // /worlds) — that strands the user with no way back. This shows up most
         // visibly when a modal session redirects to a default-context URL:
         // Hotwire pops the modal then routes the redirected URL on the main
         // session with action=replace (its default for redirected proposals),
-        // which then replaceLastViewController's /home. Re-route as .advance
-        // so the page pushes on top of /home instead.
+        // which then replaceLastViewController's /worlds. Re-route as .advance
+        // so the page pushes on top of /worlds instead.
         //
         // Gate on `context == .default`: this guard inspects the *main* nav
-        // stack (`rootViewController`), whose top is always /home (a
+        // stack (`rootViewController`), whose top is always /worlds (a
         // replace_root page). A modal→modal redirect stays in the modal stack
         // and never touches the main stack, so without this gate the guard
         // mis-fires — rejecting Hotwire's clean `.replace` and re-issuing
@@ -71,6 +71,7 @@ extension RouteCoordinator: NavigatorDelegate {
             "Request failed for \(currentURL.absoluteString, privacy: .public): \(error.localizedDescription, privacy: .public)"
         )
         lastErroredURL = currentURL
+        initialPageLoadFailed()
         // The page will never report `.pageLoadComplete`, so drop the overlay
         // now — otherwise the splash screen hides the error from the user.
         launchOverlay.dismiss(reason: "request failed")
