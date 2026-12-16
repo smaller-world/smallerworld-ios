@@ -73,3 +73,6 @@ fastlane/test_output
 
 # Local development host.
 /Local.xcconfig
+
+# Local mise overrides.
+/mise.local.toml

@@ -1,3 +1,11 @@
 [tasks."setup:tailscale"]
 description = "Configure the iOS Debug host from this Mac’s Tailscale hostname"
 run = "ruby scripts/setup-tailscale.rb"
+
+[tasks.test]
+description = "Run iOS unit tests on a connected physical iPhone"
+run = "sh scripts/test-ios unit"
+
+[tasks."test:ui"]
+description = "Run iOS UI tests on a connected physical iPhone against the Rails test server"
+run = "sh scripts/test-ios ui"

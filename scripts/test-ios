@@ -1,0 +1,70 @@
+#!/bin/sh
+set -eu
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+
+case "${1-}" in
+  unit) scheme=smallerworld ;;
+  ui) scheme=smallerworldUITests ;;
+  *) exit 2 ;;
+esac
+
+devices=$(mktemp)
+trap 'rm -f "$devices"' EXIT
+if ! xcrun devicectl list devices --json-output "$devices" >/dev/null; then
+  echo "Could not discover iOS devices with xcrun devicectl." >&2
+  exit 1
+fi
+
+device=$(ruby -rjson - "$devices" <<'RUBY'
+begin
+  devices = JSON.parse(File.read(ARGV.fetch(0))).fetch("result").fetch("devices")
+rescue JSON::ParserError, KeyError
+  abort "Could not read the device list from xcrun devicectl."
+end
+
+devices = devices.map do |device|
+  properties = device["properties"]
+  if properties
+    [properties.dig("state", "name"), properties.dig("hardware", "udid"),
+     properties.dig("hardware", "productFamily"), properties.dig("hardware", "fidelity"),
+     properties.dig("connection", "state")]
+  else
+    [device.dig("deviceProperties", "name"), device.dig("hardwareProperties", "udid"),
+     device.dig("hardwareProperties", "deviceType"), device.dig("hardwareProperties", "reality"),
+     device.dig("connectionProperties", "tunnelState")]
+  end
+end
+
+eligible = devices.select do |_, udid, family, fidelity, state|
+  udid && !udid.empty? && family == "iPhone" && fidelity == "physical" && state == "connected"
+end
+
+override = ENV["IOS_DEVICE"]
+if override
+  matches = devices.select { |name, udid, *| override == name || override == udid }
+  abort "IOS_DEVICE=#{override.inspect} did not match a device name or UDID." if matches.empty?
+  if matches.length > 1
+    warn "IOS_DEVICE=#{override.inspect} matches multiple devices."
+    matches.each { |name, udid, *| warn "  #{name} (#{udid})" }
+    abort "Set IOS_DEVICE to the UDID of a connected physical iPhone."
+  end
+  unless eligible.include?(matches.first)
+    abort "IOS_DEVICE=#{override.inspect} must identify a connected physical iPhone with a UDID."
+  end
+  eligible = matches
+end
+
+abort "No connected physical iPhone found. Connect an iPhone and retry." if eligible.empty?
+if eligible.length > 1
+  warn "Multiple connected physical iPhones found:"
+  eligible.each { |name, udid, *| warn "  #{name} (#{udid})" }
+  abort "Set IOS_DEVICE to an exact name or UDID, for example IOS_DEVICE='<UDID>' mise run test."
+end
+
+puts eligible.first[1]
+RUBY
+)
+
+rm -f "$devices"
+exec xcodebuild -scheme "$scheme" -destination "platform=iOS,id=$device" \
+  -parallel-testing-enabled NO test
