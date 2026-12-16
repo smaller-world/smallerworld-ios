@@ -28,6 +28,13 @@
 			remoteGlobalIDString = 2AC03BE42EE74F0800D9CEAD;
 			remoteInfo = smallerworld;
 		};
+		CA53204B2FCB622600EC8D5A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2AC03BDD2EE74F0800D9CEAD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2AC03BE42EE74F0800D9CEAD;
+			remoteInfo = smallerworld;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -52,6 +59,7 @@
 		2A8CEA9A2FDC751E00240EAF /* hotwire-native-ios.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "hotwire-native-ios.md"; sourceTree = "<group>"; };
 		2AC03BE52EE74F0800D9CEAD /* smallerworld.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = smallerworld.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2ADF845F2F0C10F000AE5037 /* smallerworldNotificationService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = smallerworldNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA5320472FCB622600EC8D5A /* smallerworldUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = smallerworldUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -102,6 +110,11 @@
 			path = smallerworldNotificationService;
 			sourceTree = "<group>";
 		};
+		CA5320482FCB622600EC8D5A /* smallerworldUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = smallerworldUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -128,6 +141,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CA5320442FCB622600EC8D5A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -148,6 +168,7 @@
 				2AC03BE72EE74F0800D9CEAD /* smallerworld */,
 				2ADF84602F0C10F000AE5037 /* smallerworldNotificationService */,
 				2A5320482FCB622600EC8D5A /* smallerworldTests */,
+				CA5320482FCB622600EC8D5A /* smallerworldUITests */,
 				2AC03BE62EE74F0800D9CEAD /* Products */,
 				2A3C31E82FD4660F003D3510 /* README.md */,
 			);
@@ -159,6 +180,7 @@
 				2AC03BE52EE74F0800D9CEAD /* smallerworld.app */,
 				2ADF845F2F0C10F000AE5037 /* smallerworldNotificationService.appex */,
 				2A5320472FCB622600EC8D5A /* smallerworldTests.xctest */,
+				CA5320472FCB622600EC8D5A /* smallerworldUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -237,6 +259,29 @@
 			productReference = 2ADF845F2F0C10F000AE5037 /* smallerworldNotificationService.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		CA5320462FCB622600EC8D5A /* smallerworldUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA53204D2FCB622600EC8D5A /* Build configuration list for PBXNativeTarget "smallerworldUITests" */;
+			buildPhases = (
+				CA5320432FCB622600EC8D5A /* Sources */,
+				CA5320442FCB622600EC8D5A /* Frameworks */,
+				CA5320452FCB622600EC8D5A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CA53204C2FCB622600EC8D5A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				CA5320482FCB622600EC8D5A /* smallerworldUITests */,
+			);
+			name = smallerworldUITests;
+			packageProductDependencies = (
+			);
+			productName = smallerworldUITests;
+			productReference = CA5320472FCB622600EC8D5A /* smallerworldUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -256,6 +301,10 @@
 					};
 					2ADF845E2F0C10F000AE5037 = {
 						CreatedOnToolsVersion = 26.2;
+					};
+					CA5320462FCB622600EC8D5A = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = 2AC03BE42EE74F0800D9CEAD;
 					};
 				};
 			};
@@ -281,6 +330,7 @@
 				2AC03BE42EE74F0800D9CEAD /* smallerworld */,
 				2ADF845E2F0C10F000AE5037 /* smallerworldNotificationService */,
 				2A5320462FCB622600EC8D5A /* smallerworldTests */,
+				CA5320462FCB622600EC8D5A /* smallerworldUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -302,6 +352,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		2ADF845D2F0C10F000AE5037 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA5320452FCB622600EC8D5A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -332,6 +389,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CA5320432FCB622600EC8D5A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -345,6 +409,11 @@
 			target = 2AC03BE42EE74F0800D9CEAD /* smallerworld */;
 			targetProxy = 2A53204B2FCB622600EC8D5A /* PBXContainerItemProxy */;
 		};
+		CA53204C2FCB622600EC8D5A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2AC03BE42EE74F0800D9CEAD /* smallerworld */;
+			targetProxy = CA53204B2FCB622600EC8D5A /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -354,7 +423,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 8CGNLEGE5T;
+				DEVELOPMENT_TEAM = UB3SB3746X;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18;
 				MARKETING_VERSION = 1.0;
@@ -369,6 +438,28 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/smallerworld.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/smallerworld";
 			};
 			name = Debug;
+		};
+		E8D067F99A1049719A18F540 /* Debug-UI */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UB3SB3746X;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = smallerworld.smallerworldTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/smallerworld.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/smallerworld";
+			};
+			name = "Debug-UI";
 		};
 		2A53204F2FCB622600EC8D5A /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -434,6 +525,50 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
+		};
+		7C673045312E4714B73D0684 /* Debug-UI */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1DCDE57064F04EDBB118AB93 /* Debug.xcconfig */;
+			buildSettings = {
+				SMALLERWORLD_UI_TEST_MODE = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
+				CODE_SIGN_ENTITLEMENTS = smallerworld/smallerworldDebug.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 59;
+				DEVELOPMENT_TEAM = UB3SB3746X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = smallerworld/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "smaller world";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
+				INFOPLIST_KEY_NSCameraUsageDescription = "scan qr codes and take pics for posts";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UIStatusBarHidden = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 18;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.6.4;
+				PRODUCT_BUNDLE_IDENTIFIER = club.smallerworld.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = "Debug-UI";
 		};
 		2AC03BFA2EE74F0A00D9CEAD /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -542,6 +677,71 @@
 			};
 			name = Debug;
 		};
+		0F2D22B0505243F38139BE11 /* Debug-UI */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 8CGNLEGE5T;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = "Debug-UI";
+		};
 		2AC03BFC2EE74F0A00D9CEAD /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -632,6 +832,38 @@
 			};
 			name = Debug;
 		};
+		5C2FF83703B94C609BDB82F9 /* Debug-UI */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 59;
+				DEVELOPMENT_TEAM = UB3SB3746X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = smallerworldNotificationService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = smallerworldNotificationService;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.6.4;
+				PRODUCT_BUNDLE_IDENTIFIER = club.smallerworld.ios.notificationservice;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = "Debug-UI";
+		};
 		2ADF84692F0C10F000AE5037 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -664,6 +896,73 @@
 			};
 			name = Release;
 		};
+		CA53204E2FCB622600EC8D5A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1DCDE57064F04EDBB118AB93 /* Debug.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UB3SB3746X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "scripts/UITests-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = club.smallerworld.ios.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = smallerworld;
+			};
+			name = Debug;
+		};
+		C9786615F0164318A6F81511 /* Debug-UI */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1DCDE57064F04EDBB118AB93 /* Debug.xcconfig */;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UB3SB3746X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "scripts/UITests-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 18;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = club.smallerworld.ios.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = smallerworld;
+			};
+			name = "Debug-UI";
+		};
+		CA53204F2FCB622600EC8D5A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UB3SB3746X;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = club.smallerworld.ios.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = smallerworld;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -671,6 +970,7 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2A53204E2FCB622600EC8D5A /* Debug */,
+				E8D067F99A1049719A18F540 /* Debug-UI */,
 				2A53204F2FCB622600EC8D5A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -680,6 +980,7 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2AC03BFB2EE74F0A00D9CEAD /* Debug */,
+				0F2D22B0505243F38139BE11 /* Debug-UI */,
 				2AC03BFC2EE74F0A00D9CEAD /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -689,6 +990,7 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2AC03BF92EE74F0A00D9CEAD /* Debug */,
+				7C673045312E4714B73D0684 /* Debug-UI */,
 				2AC03BFA2EE74F0A00D9CEAD /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
@@ -698,7 +1000,18 @@
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				2ADF84682F0C10F000AE5037 /* Debug */,
+				5C2FF83703B94C609BDB82F9 /* Debug-UI */,
 				2ADF84692F0C10F000AE5037 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CA53204D2FCB622600EC8D5A /* Build configuration list for PBXNativeTarget "smallerworldUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA53204E2FCB622600EC8D5A /* Debug */,
+				C9786615F0164318A6F81511 /* Debug-UI */,
+				CA53204F2FCB622600EC8D5A /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

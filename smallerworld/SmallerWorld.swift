@@ -1,6 +1,25 @@
 import Foundation
+import WebKit
 
 enum SmallerWorld {
+    #if DEBUG
+    // iOS starts a fresh process without the test runner's launch environment.
+    static let isUITesting = Bundle.main.object(forInfoDictionaryKey: "UITestMode") as? String == "YES"
+
+    // Keep this stable so the notification launch reopens the signed-in test store.
+    private static let uiTestDataStoreID = UUID(uuidString: "6D042AB2-5516-4C1E-A3DB-141661F6741C")!
+    #endif
+
+    @MainActor
+    static let websiteDataStore: WKWebsiteDataStore = {
+        #if DEBUG
+            if isUITesting {
+                return WKWebsiteDataStore(forIdentifier: uiTestDataStoreID)
+            }
+        #endif
+        return .default()
+    }()
+
     static var domain: String {
         #if DEBUG
             guard let host = Bundle.main.object(forInfoDictionaryKey: "DevelopmentHost") as? String,
@@ -23,11 +42,18 @@ enum SmallerWorld {
     }
 
     static var baseURL: URL {
-        URL(string: "https://\(domain)")!
+        return URL(string: "https://\(domain)")!
     }
 
     static var startURL: URL {
-        baseURL.appendingPathComponent("start")
+        #if DEBUG
+            if isUITesting,
+                let recipient = ProcessInfo.processInfo.environment["TEST_RECIPIENT"]
+            {
+                return baseURL.appending(path: "test/sign_in/\(recipient)")
+            }
+        #endif
+        return baseURL.appendingPathComponent("start")
     }
 
     static var homeURL: URL {

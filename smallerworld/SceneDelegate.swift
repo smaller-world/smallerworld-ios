@@ -19,10 +19,20 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         coordinator.prepareColdStart(connectionOptions)
 
         Task {
+            #if DEBUG
+                if SmallerWorld.isUITesting {
+                    await NotificationTestSetup.resetForNewRun()
+                }
+            #endif
             await DeviceIdentifier.shared.setDefaultCookie()
             await MainActor.run {
                 UNUserNotificationCenter.current().delegate = coordinator
                 coordinator.start()
+                #if DEBUG
+                    if SmallerWorld.isUITesting {
+                        NotificationTestSetup.install(in: window)
+                    }
+                #endif
             }
         }
     }

@@ -14,7 +14,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         styleApplication()
         configureHotwire()
 
-        // Override point for customization after application launch.
+        #if DEBUG
+        if SmallerWorld.isUITesting {
+            application.isIdleTimerDisabled = true
+        }
+        #endif
+
         return true
     }
 
@@ -71,6 +76,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             WebViewController(url: url)
         }
         Hotwire.config.makeCustomWebView = { configuration in
+            configuration.websiteDataStore = SmallerWorld.websiteDataStore
+
             // For background videos
             configuration.allowsInlineMediaPlayback = true
             let webView = WKWebView(frame: .zero, configuration: configuration)

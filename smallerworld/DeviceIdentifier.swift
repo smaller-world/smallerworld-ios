@@ -18,6 +18,7 @@ final class DeviceIdentifier {
         }
     }
 
+    @MainActor
     func setDefaultCookie() async {
         let identifier = await get()
         Log.app.info(
@@ -39,7 +40,7 @@ final class DeviceIdentifier {
         }
         let cookie = HTTPCookie(properties: properties)!
         await withCheckedContinuation { continuation in
-            WKWebsiteDataStore.default().httpCookieStore.setCookie(cookie) {
+            SmallerWorld.websiteDataStore.httpCookieStore.setCookie(cookie) {
                 continuation.resume()
             }
         }
