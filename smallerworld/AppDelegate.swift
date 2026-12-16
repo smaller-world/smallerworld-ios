@@ -66,8 +66,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     // MARK: Helpers
 
     private func styleApplication() {
-        UINavigationBar.appearance().standardAppearance = AppUI.navigationBarAppearance()
-        UITabBar.appearance().standardAppearance = AppUI.tabBarAppearance()
+        styleNavigationBar()
+//        UITabBar.appearance().standardAppearance = AppUI.tabBarAppearance()
+    }
+
+    private func styleNavigationBar() {
+        let currentAppearance = UINavigationBar.appearance()
+        let styledAppearance = AppUI.navigationBarAppearance()
+        currentAppearance.standardAppearance = styledAppearance
+        currentAppearance.scrollEdgeAppearance = styledAppearance
     }
 
     private func configureHotwire() {
@@ -80,6 +87,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
             // For background videos
             configuration.allowsInlineMediaPlayback = true
+            configuration.mediaTypesRequiringUserActionForPlayback = []
             let webView = WKWebView(frame: .zero, configuration: configuration)
             #if DEBUG
                 webView.isInspectable = true

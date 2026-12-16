@@ -24,7 +24,7 @@
       "kind" : "remoteSourceControl",
       "location" : "git@github.com:smaller-world/hotwire-native-ios.git",
       "state" : {
-        "revision" : "8bc65fc7d2eb1c8c7532a5827d8754bb90d99f50"
+        "revision" : "b167ebb181979e600050f00426ddf6738904f5e2"
       }
     }
   ],

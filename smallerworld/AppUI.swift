@@ -13,13 +13,13 @@ class AppUI {
         return appearance
     }
     
-    static func tabBarAppearance() -> UITabBarAppearance {
-        let appearance = UITabBarAppearance()
-        appearance.configureWithDefaultBackground()
-        if let font = UIFont(name: AppFont.headingMedium, size: 10) {
-            appearance.stackedLayoutAppearance.normal.titleTextAttributes[.font] = font
-            appearance.stackedLayoutAppearance.selected.titleTextAttributes[.font] = font
-        }
-        return appearance
-    }
+//    static func tabBarAppearance() -> UITabBarAppearance {
+//        let appearance = UITabBarAppearance()
+//        appearance.configureWithDefaultBackground()
+//        if let font = UIFont(name: AppFont.headingMedium, size: 10) {
+//            appearance.stackedLayoutAppearance.normal.titleTextAttributes[.font] = font
+//            appearance.stackedLayoutAppearance.selected.titleTextAttributes[.font] = font
+//        }
+//        return appearance
+//    }
 }
