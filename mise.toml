@@ -1,0 +1,3 @@
+[tasks."setup:tailscale"]
+description = "Configure the iOS Debug host from this Mac’s Tailscale hostname"
+run = "ruby scripts/setup-tailscale.rb"

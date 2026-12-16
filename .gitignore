@@ -70,3 +70,6 @@ fastlane/test_output
 
 # Windows:
 **/Thumbs.db
+
+# Local development host.
+/Local.xcconfig

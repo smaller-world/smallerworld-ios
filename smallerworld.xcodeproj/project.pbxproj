@@ -45,6 +45,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		1DCDE57064F04EDBB118AB93 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Debug.xcconfig; sourceTree = "<group>"; };
 		2A3C31E82FD4660F003D3510 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		2A5320472FCB622600EC8D5A /* smallerworldTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = smallerworldTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A8CEA992FDC751E00240EAF /* cold-start-notification-crash.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "cold-start-notification-crash.md"; sourceTree = "<group>"; };
@@ -142,6 +143,7 @@
 		2AC03BDC2EE74F0800D9CEAD = {
 			isa = PBXGroup;
 			children = (
+				1DCDE57064F04EDBB118AB93 /* Debug.xcconfig */,
 				2A8CEA9B2FDC751E00240EAF /* docs */,
 				2AC03BE72EE74F0800D9CEAD /* smallerworld */,
 				2ADF84602F0C10F000AE5037 /* smallerworldNotificationService */,
@@ -392,6 +394,7 @@
 		};
 		2AC03BF92EE74F0A00D9CEAD /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1DCDE57064F04EDBB118AB93 /* Debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;

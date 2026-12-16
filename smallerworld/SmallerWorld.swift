@@ -6,7 +6,7 @@ enum SmallerWorld {
             guard let host = Bundle.main.object(forInfoDictionaryKey: "DevelopmentHost") as? String,
                 !host.isEmpty, host != "localhost"
             else {
-                fatalError("Missing DEV_HOST. Run `mise run setup:ios` in the Rails checkout and rebuild the app.")
+                fatalError("Missing DEV_HOST. Run `mise setup:tailscale` or configure Local.xcconfig manually, then rebuild the app.")
             }
             return host
         #else
