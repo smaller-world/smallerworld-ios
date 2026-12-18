@@ -9,3 +9,7 @@ run = "sh scripts/test-ios unit"
 [tasks."test:ui"]
 description = "Run iOS UI tests on a connected physical iPhone against the Rails test server"
 run = "sh scripts/test-ios ui"
+
+[tasks."test:push"]
+description = "Test invitation notification permission and APNs registration on a physical iPhone"
+run = "sh scripts/test-ios push"

@@ -114,3 +114,61 @@ not verify them.
   of that specific notification, and tap it to confirm the destination.
   This would exercise token registration, payload delivery, and routing
   together. It requires APNs credentials and an isolated test device token.
+
+## Invitation permission and APNs registration
+
+`mise run test:push` runs one ordered test on a physical iPhone. The first
+invitation is accepted with its visible subscription cleared. The world must
+open, iOS must stay at `notDetermined`, and the current Rails device must have
+a blank token. The second invitation is fresh. The test leaves one subscription
+selected, accepts, taps **Allow** in the iOS alert, and checks that the world
+opens, iOS reports `authorized`, and Rails saved the exact APNs callback token
+on the recipient's current device. The test compares a digest server-side and
+does not send a push.
+
+### Sign and run
+
+1. On the Apple Developer team used for Debug-UI, register the explicit app
+   ID `club.smallerworld.ios.pushtests` with **Push Notifications** enabled.
+   Provision it for development with the test iPhone included and verify that
+   its profile grants `aps-environment = development`. Register and provision
+   `club.smallerworld.ios.pushtests.notificationservice` for the embedded
+   extension. Install the profiles and development certificate in Xcode.
+2. Configure `DEV_HOST` in both checkouts with `mise run setup:tailscale`.
+   Coordinate with anyone using the Rails test database before starting
+   `mise native-test-server` in the Rails checkout. That command recreates
+   the test database and clears test uploads. Keep the server on private
+   Tailscale HTTPS with Funnel off.
+3. Connect and unlock the physical iPhone. Enable Developer Mode, use English
+   for the system alert, and ensure the phone can reach both the private server
+   and APNs. From the iOS checkout, run:
+
+   ```sh
+   mise run test:push
+   ```
+
+   If multiple physical iPhones are connected, set `IOS_DEVICE` to the exact
+   device name or hardware UDID. The app is named **smaller world push test**.
+
+If Xcode picks the wildcard profile, set `PUSH_TEST_PROFILE_UUID` to the UUID
+of the installed development profile for the test app. This selects it for the
+main app target while the extension and test runner use automatic signing.
+
+```sh
+PUSH_TEST_PROFILE_UUID='<profile UUID>' mise run test:push
+```
+
+### Repeat runs
+
+The ordered test begins by checking that iOS reports `notDetermined` and that
+the current device has a blank token in the Rails test database. Plan to start
+a fresh native test server database for a repeat run, once coordinated. Turning
+off notifications in Settings yields `denied`. If iOS retains the permission
+decision for the installed identity, provision a fresh explicit ID under the
+test prefix and provision the matching extension. For example:
+
+```sh
+PUSH_TEST_APP_ID=club.smallerworld.ios.pushtests.run2 mise run test:push
+```
+
+The runner does not reset iOS notification authorization.

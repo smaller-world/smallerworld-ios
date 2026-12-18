@@ -6,6 +6,10 @@ enum SmallerWorld {
     // iOS starts a fresh process without the test runner's launch environment.
     static let isUITesting = Bundle.main.object(forInfoDictionaryKey: "UITestMode") as? String == "YES"
 
+    static let isPushInvitationTesting = isUITesting
+        && Bundle.main.bundleIdentifier?.hasPrefix("club.smallerworld.ios.pushtests") == true
+        && ProcessInfo.processInfo.environment["TEST_PUSH_INVITATIONS"] == "1"
+
     // Keep this stable so the notification launch reopens the signed-in test store.
     private static let uiTestDataStoreID = UUID(uuidString: "6D042AB2-5516-4C1E-A3DB-141661F6741C")!
     #endif
@@ -13,6 +17,9 @@ enum SmallerWorld {
     @MainActor
     static let websiteDataStore: WKWebsiteDataStore = {
         #if DEBUG
+            if isPushInvitationTesting {
+                return .nonPersistent()
+            }
             if isUITesting {
                 return WKWebsiteDataStore(forIdentifier: uiTestDataStoreID)
             }

@@ -30,9 +30,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
     ) {
         let tokenString = deviceToken.map { String(format: "%02.2hhx", $0) }.joined()
-        Log.app.info(
-            "Received token for remote notifications: \(tokenString, privacy: .private(mask: .hash))"
-        )
+        #if DEBUG
+        if SmallerWorld.isPushInvitationTesting {
+            PushInvitationTestProbe.record(token: tokenString)
+        }
+        #endif
+        Log.app.info("Received token for remote notifications")
         NotificationCenter.default.post(name: .didReceiveDeviceToken, object: tokenString)
     }
 
@@ -116,7 +119,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
         // == Debugging
         #if DEBUG
-            Hotwire.config.debugLoggingEnabled = true
+            Hotwire.config.debugLoggingEnabled = !SmallerWorld.isPushInvitationTesting
         #endif
     }
 }

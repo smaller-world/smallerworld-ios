@@ -20,7 +20,7 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
         Task {
             #if DEBUG
-                if SmallerWorld.isUITesting {
+                if SmallerWorld.isUITesting && !SmallerWorld.isPushInvitationTesting {
                     await NotificationTestSetup.resetForNewRun()
                 }
             #endif
@@ -29,7 +29,9 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 UNUserNotificationCenter.current().delegate = coordinator
                 coordinator.start()
                 #if DEBUG
-                    if SmallerWorld.isUITesting {
+                    if SmallerWorld.isPushInvitationTesting {
+                        PushInvitationTestProbe.install(in: window)
+                    } else if SmallerWorld.isUITesting {
                         NotificationTestSetup.install(in: window)
                     }
                 #endif

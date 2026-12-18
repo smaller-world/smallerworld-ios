@@ -4,7 +4,7 @@ export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Develope
 
 case "${1-}" in
   unit) scheme=smallerworld ;;
-  ui) scheme=smallerworldUITests ;;
+  ui|push) scheme=smallerworldUITests ;;
   *) exit 2 ;;
 esac
 
@@ -27,17 +27,25 @@ devices = devices.map do |device|
   if properties
     [properties.dig("state", "name"), properties.dig("hardware", "udid"),
      properties.dig("hardware", "productFamily"), properties.dig("hardware", "fidelity"),
-     properties.dig("connection", "state")]
+     properties.dig("connection", "state"), properties.dig("connection", "pairingState"),
+     properties.dig("connection", "transportType")]
   else
     [device.dig("deviceProperties", "name"), device.dig("hardwareProperties", "udid"),
      device.dig("hardwareProperties", "deviceType"), device.dig("hardwareProperties", "reality"),
-     device.dig("connectionProperties", "tunnelState")]
+     device.dig("connectionProperties", "tunnelState"),
+     device.dig("connectionProperties", "pairingState"),
+     device.dig("connectionProperties", "transportType")]
   end
 end
 
-eligible = devices.select do |_, udid, family, fidelity, state|
-  udid && !udid.empty? && family == "iPhone" && fidelity == "physical" && state == "connected"
+iphones = devices.select do |_, udid, family, fidelity, *|
+  udid && !udid.empty? && family == "iPhone" && fidelity == "physical"
 end
+connected = iphones.select { |device| device[4] == "connected" }
+wireless = iphones.select do |_, _, _, _, state, pairing, transport|
+  state == "disconnected" && pairing == "paired" && transport == "localNetwork"
+end
+eligible = connected.empty? ? wireless : connected
 
 override = ENV["IOS_DEVICE"]
 if override
@@ -48,23 +56,52 @@ if override
     matches.each { |name, udid, *| warn "  #{name} (#{udid})" }
     abort "Set IOS_DEVICE to the UDID of a connected physical iPhone."
   end
-  unless eligible.include?(matches.first)
-    abort "IOS_DEVICE=#{override.inspect} must identify a connected physical iPhone with a UDID."
+  unless connected.include?(matches.first) || wireless.include?(matches.first)
+    abort "IOS_DEVICE=#{override.inspect} must identify a connected or Wi-Fi-paired physical iPhone with a UDID."
   end
   eligible = matches
 end
 
 abort "No connected physical iPhone found. Connect an iPhone and retry." if eligible.empty?
 if eligible.length > 1
-  warn "Multiple connected physical iPhones found:"
+  warn "Multiple eligible physical iPhones found:"
   eligible.each { |name, udid, *| warn "  #{name} (#{udid})" }
   abort "Set IOS_DEVICE to an exact name or UDID, for example IOS_DEVICE='<UDID>' mise run test."
 end
 
-puts eligible.first[1]
+name, udid = eligible.first
+if wireless.include?(eligible.first)
+  warn "Connecting to #{name} over Wi-Fi…"
+  unless system("xcrun", "devicectl", "device", "info", "lockState",
+                "--device", udid, "--timeout", "12", out: File::NULL)
+    abort "Could not connect to #{name} over Wi-Fi. Make sure the iPhone is reachable and retry."
+  end
+end
+
+puts udid
 RUBY
 )
 
 rm -f "$devices"
+case "$1" in
+  ui)
+    set -- -only-testing:smallerworldUITests/NotificationTests
+    ;;
+  push)
+    push_app_id=${PUSH_TEST_APP_ID:-club.smallerworld.ios.pushtests}
+    case "$push_app_id" in
+      club.smallerworld.ios.pushtests|club.smallerworld.ios.pushtests.*) ;;
+      *) echo "PUSH_TEST_APP_ID must use the dedicated club.smallerworld.ios.pushtests prefix." >&2; exit 2 ;;
+    esac
+    set -- -only-testing:smallerworldUITests/PushInvitationTests \
+      "SMALLERWORLD_UI_APP_ID=$push_app_id" \
+      "SMALLERWORLD_UI_DISPLAY_NAME=smaller world push test" \
+      "SMALLERWORLD_UI_ENTITLEMENTS=smallerworld/PushInvitationTests.entitlements"
+    if [ -n "${PUSH_TEST_PROFILE_UUID:-}" ]; then
+      set -- "$@" SMALLERWORLD_UI_SIGN_STYLE=Manual "SMALLERWORLD_UI_PROFILE=$PUSH_TEST_PROFILE_UUID"
+    fi
+    ;;
+  unit) set -- ;;
+esac
 exec xcodebuild -scheme "$scheme" -destination "platform=iOS,id=$device" \
-  -parallel-testing-enabled NO test
+  -parallel-testing-enabled NO "$@" test

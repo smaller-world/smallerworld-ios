@@ -4,5 +4,7 @@
 <dict>
     <key>DevelopmentHost</key>
     <string>$(DEV_HOST)</string>
+    <key>PushTestAppID</key>
+    <string>$(SMALLERWORLD_UI_APP_ID)</string>
 </dict>
 </plist>
