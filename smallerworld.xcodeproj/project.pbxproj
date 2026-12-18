@@ -1038,7 +1038,7 @@
 			repositoryURL = "git@github.com:smaller-world/hotwire-native-ios.git";
 			requirement = {
 				kind = revision;
-				revision = b167ebb181979e600050f00426ddf6738904f5e2;
+				revision = 171e0876da10084a1704156aab04031362fe391e;
 			};
 		};
 		2ACF3E302F218B0600827B31 /* XCRemoteSwiftPackageReference "CodeScanner" */ = {

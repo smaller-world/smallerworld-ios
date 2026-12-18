@@ -124,64 +124,38 @@ CATransaction.commit()
 
 This matters especially with the modal-session quirk above: if you route immediately after a wrapped-but-not-really-awaited dismiss, the modal is still presented, `activeWebView` still resolves to `modalSession.webView`, and you read its stale URL.
 
-## Server redirects on visits
+## Same-origin redirects on visits
 
-When a visit's response is a same-origin redirect (e.g. `/world_key_grants/{token}` 302s to `/worlds/kai-s-world-…`), Hotwire handles it via `session(_:didProposeVisit:)` with `proposal.isRedirect == true` (`Source/Turbo/Navigator/Navigator.swift:174-182`):
+The main and modal sessions each have their own web view. Even after `/worlds` loads, the first modal can still be a `ColdBootVisit`.
 
-```swift
-public func session(_ session: Session, didProposeVisit proposal: VisitProposal) {
-    if proposal.isRedirect {
-        let animatePop = session === modalSession && proposal.context == .default
-        pop(animated: animatePop)
-    }
-    route(proposal)
-}
-```
+For example, `/worlds/{key}/key_grants/new` opens a modal. If the server redirects to `/worlds/{key}`, Hotwire dismisses the modal and routes the world page on the main stack. This works on the first tap and on subsequent taps as of [171e087](https://github.com/smaller-world/hotwire-native-ios/commit/171e087).
 
-The default behavior pops the originating visitable and re-routes to the redirect destination. The redirect proposal is re-evaluated against the path configuration, so **a redirect from a modal path to a default-context path crosses session boundaries** — modal gets popped, redirected URL lands in the main session.
+### How Hotwire chooses a stack
 
-### ColdBootVisit vs JavaScriptVisit handle redirects differently
+| Source → destination | ColdBootVisit | JavaScriptVisit |
+| --- | --- | --- |
+| Main → main | Follow inline | Replace the current main screen |
+| Modal → modal | Follow inline | Replace the current modal screen |
+| Modal → main | Dismiss the modal, then route on main | Same |
+| Main → modal | Pop the source and present the modal, unless the source is the root | Pop the source and present the modal |
 
-This is a subtle and confusing fork:
+A cold boot at the main root follows the redirect inline even if the destination is modal. Canceling the root load would leave a blank screen underneath the sheet.
 
-- **`ColdBootVisit`** (the *first* visit in a session, before Turbo's JS is loaded) detects a same-origin redirect during the initial HTML load and **swaps the URL inline** — same view, just shows the redirect target. No second `visitProposed` fires. Log marker: `[ColdBootVisit] Same-origin redirect detected: A -> B`.
-- **`JavaScriptVisit`** (every subsequent visit) routes through Turbo's JS, which proposes a **new visit** for the redirect target with `action: replace` and `response.redirected: true`. This goes through `session(_:didProposeVisit:)` → pop + re-route.
+For a cold boot, `Session` looks up the destination's path properties and asks `Navigator` whether to switch stacks. If so, it cancels the original load and sends a native `.replace` proposal to `session(_:didProposeVisit:)`. The destination session fetches the page. There's no JavaScript `visitProposed` message for this handoff.
 
-So a flow can "work" on the first visit (modal stays open showing redirected URL) and break on the second (modal pops, redirected URL replaces main stack top). If you see "first time works, second time doesn't" with a redirect involved, this is almost certainly why.
+Use `proposal.isRedirect` to recognize both paths. Turbo sets `options.response.redirected` on a JavaScript redirect. A cold boot redirect has no response attached to the proposal.
 
-### Turbo's default action for redirected proposals is `.replace`
+### Preserving Back after a modal redirects to main
 
-The intent is "don't keep the trampoline URL in your history." That's the right default for in-session redirects.
+The redirect's `.replace` action would replace the main stack's top screen. If that's `/worlds`, the user would lose the way back to the world list.
 
-But when the redirect *crosses* sessions (modal → main) it replaces whatever's on top of the main stack — including `/home`. If `/home` is a `replace_root` page, this strands the user with no back affordance.
+[RouteCoordinator.handle(proposal:from:)](../smallerworld/Routing/RouteCoordinator+NavigatorDelegate.swift) rejects the replacement and schedules a fresh `.advance` on the next main queue turn when all three conditions hold.
 
-### Mitigation: guard `replace_root` pages in `NavigatorDelegate.handle`
+- The action is `.replace`.
+- The destination context is `.default`.
+- The main stack's top URL has `presentation: replace_root`, as checked by `RouteResolver.isRootPath`.
 
-We can't modify `VisitProposal.options` from `handle`, but we *can* reject and re-issue:
-
-```swift
-if proposal.options.action == .replace,
-    let top = navigator.rootViewController.topViewController as? Visitable,
-    Self.isRootPath(top.currentVisitableURL)
-{
-    DispatchQueue.main.async {
-        navigator.route(proposal.url, options: VisitOptions(action: .advance))
-    }
-    return .reject
-}
-```
-
-`navigator.route(url, options:)` builds a fresh `VisitProposal` with no `response.redirected`, so `isRedirect` is false on the re-issue, no pop/re-route loop, action=advance pushes onto `/home` cleanly. The `DispatchQueue.main.async` lets the original `route(proposal)` flow unwind (handle returns `.reject`, no visit happens) before the new route fires.
-
-This is implemented in `SceneController.handle(proposal:from:)` for our app.
-
-#### Gotcha: the guard must be scoped to `context == .default`
-
-The guard inspects `navigator.rootViewController.topViewController` — the **main** nav stack. In this app the main top is always `/home` (a `replace_root` page), so `isRootPath` is effectively always true there.
-
-That's fine for a modal→**default** redirect (the case the guard exists for). But a modal→**modal** redirect — e.g. `/post_types/{id}/edit` (modal) submitting and 302ing back to `/posts/new` (also modal) — never touches the main stack. Hotwire's own `didProposeVisit` pops the originating modal and `replace`s in place, landing you back on a reloaded `/posts/new` — exactly the desired behavior.
-
-Without a `context == .default` gate, the guard reads the main stack's `/home`, mis-fires, rejects that clean `.replace`, and re-issues `.advance`. Since `/posts/new` is modal-context, the advance **pushes a duplicate onto the modal stack** instead of replacing — you get a duplicate modal view and the original gets stranded (broken back button). Gating on `proposal.context == .default` lets modal→modal redirects fall through to `.accept` untouched.
+The context check matters because the guard inspects the main stack even when a modal is visible. Without it, a modal-to-modal redirect back to `/posts/new` could push a duplicate screen on the modal stack.
 
 Note the pop-to-matching-VC logic in `routeTowardsTargetURL` does **not** help here: it only runs when `targetURL` is set (notifications / universal links / QR scans) and only inspects/pops the main `rootViewController` — it has no modal-stack awareness. An in-app form redirect is a plain Turbo proposal handled entirely by `handle(proposal:)`.
 
