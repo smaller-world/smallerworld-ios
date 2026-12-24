@@ -2,7 +2,10 @@
 
 ## Building
 
-**Never build for the simulator. Always build for the connected physical device.**
+**Never build or test on a simulator.** Use a connected physical device for
+iOS builds and tests. Mac Catalyst builds and unit tests may run on this Mac.
+
+### iOS
 
 ```sh
 xcodebuild -scheme smallerworld -destination "platform=iOS,id=<device-UDID>" build
@@ -10,6 +13,15 @@ xcodebuild -scheme smallerworld -destination "platform=iOS,id=<device-UDID>" bui
 
 List connected devices with `xcrun devicectl list devices` and target one whose
 state is `connected`, using its hardware UDID.
+
+### Mac Catalyst
+
+Run the unit tests on the local Mac using the Catalyst destination.
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcrun xcodebuild \
+  -scheme smallerworld -destination 'platform=macOS,variant=Mac Catalyst' test
+```
 
 ## Swift conventions
 
