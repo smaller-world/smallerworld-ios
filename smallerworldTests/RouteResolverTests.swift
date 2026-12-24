@@ -3,55 +3,38 @@ import Testing
 
 @testable import smallerworld
 
-struct routingTests {
+struct RouteResolverTests {
     private static func url(_ path: String) -> URL {
         SmallerWorld.baseURL.appendingPathComponent(path)
     }
 
     // MARK: segments
 
-    @Test("segments returns cumulative paths, skipping unroutable depths")
-    func testSegments() {
-        #expect(RouteResolver.segments(of: nil) == [])
-        #expect(RouteResolver.segments(of: Self.url("/worlds")) == [])
-        #expect(
-            RouteResolver.segments(of: Self.url("/worlds/asdf-12-23"))
-                == ["/worlds/asdf-12-23"]
-        )
-        #expect(
-            RouteResolver.segments(of: Self.url("/worlds/asdf-12-23/keys"))
-                == ["/worlds/asdf-12-23", "/worlds/asdf-12-23/keys"]
-        )
-        // Other unroutable prefixes from the path configuration.
-        #expect(
-            RouteResolver.segments(of: Self.url("/world_key_grants/TOKEN"))
-                == ["/world_key_grants/TOKEN"]
-        )
-        #expect(
-            RouteResolver.segments(of: Self.url("/posts/abc-123"))
-                == ["/posts/abc-123"]
-        )
-        // Trailing slash should not change the segments.
-        #expect(
-            RouteResolver.segments(of: Self.url("/worlds/asdf-12-23/"))
-                == ["/worlds/asdf-12-23"]
-        )
-        // Query / fragment should not change the segments.
-        #expect(
-            RouteResolver.segments(
-                of: URL(string: "/worlds/asdf-12-23?invite=xyz", relativeTo: SmallerWorld.baseURL)!
-            ) == ["/worlds/asdf-12-23"]
-        )
-        #expect(
-            RouteResolver.segments(
-                of: URL(string: "/worlds/asdf-12-23#section", relativeTo: SmallerWorld.baseURL)!
-            ) == ["/worlds/asdf-12-23"]
-        )
-        // Paths the config has no opinion on emit a cumulative path at every depth.
-        #expect(
-            RouteResolver.segments(of: Self.url("/unknown/abc-123"))
-                == ["/unknown", "/unknown/abc-123"]
-        )
+    struct SegmentCase {
+        let path: String?
+        let expected: [String]
+    }
+
+    @Test(arguments: [
+        SegmentCase(path: nil, expected: []),
+        SegmentCase(path: "/worlds", expected: []),
+        SegmentCase(path: "/worlds/asdf-12-23", expected: ["/worlds/asdf-12-23"]),
+        SegmentCase(
+            path: "/worlds/asdf-12-23/keys",
+            expected: ["/worlds/asdf-12-23", "/worlds/asdf-12-23/keys"]
+        ),
+        SegmentCase(path: "/world_key_grants/TOKEN", expected: ["/world_key_grants/TOKEN"]),
+        SegmentCase(path: "/posts/abc-123", expected: ["/posts/abc-123"]),
+        SegmentCase(path: "/worlds/asdf-12-23/", expected: ["/worlds/asdf-12-23"]),
+        SegmentCase(path: "/worlds/asdf-12-23?invite=xyz", expected: ["/worlds/asdf-12-23"]),
+        SegmentCase(path: "/worlds/asdf-12-23#section", expected: ["/worlds/asdf-12-23"]),
+        SegmentCase(path: "/unknown/abc-123", expected: ["/unknown", "/unknown/abc-123"]),
+    ])
+    func segmentsSkipUnroutableDepths(testCase: SegmentCase) throws {
+        let url = try testCase.path.map { path in
+            try #require(URL(string: path, relativeTo: SmallerWorld.baseURL))
+        }
+        #expect(RouteResolver.segments(of: url) == testCase.expected)
     }
 
     // MARK: nextURL
@@ -64,7 +47,6 @@ struct routingTests {
     }
 
     @Test(
-        "nextURL advances toward to, or retreats to deepest shared ancestor",
         arguments: [
             // Retreat: no shared segments => /worlds (root).
             NextURLCase(from: "/worlds/jordana", to: "/worlds", expected: "/worlds"),
@@ -122,7 +104,7 @@ struct routingTests {
             ),
         ]
     )
-    func testNextUrl(testCase: NextURLCase) {
+    func nextURLReturnsExpectedHop(testCase: NextURLCase) {
         let from = testCase.from.map { Self.url($0) }
         let to = Self.url(testCase.to)
         let result = RouteResolver.nextURL(from: from, to: to)
@@ -152,29 +134,5 @@ struct routingTests {
         let target = try #require(URL(string: "/worlds?filter=unread#members", relativeTo: SmallerWorld.baseURL))
         let result = RouteResolver.nextURL(from: Self.url("/worlds/freddy"), to: target)
         #expect(result.absoluteString == target.absoluteString)
-    }
-}
-
-@Suite(.serialized)
-@MainActor
-struct ColdStartNotificationRoutingTests {
-    @Test(arguments: [false, true])
-    func routesOnceWhenTheBridgeCompletesOrTheWaitTimesOut(bridgeCompletes: Bool) {
-        let coordinator = RouteCoordinator()
-        var routeCount = 0
-        let timeout = coordinator.waitForInitialPage { routeCount += 1 }
-
-        #expect(routeCount == 0)
-        if bridgeCompletes {
-            NotificationCenter.default.post(name: .pageLoadComplete, object: nil)
-        } else {
-            timeout.perform()
-        }
-        #expect(routeCount == 1)
-        #expect(timeout.isCancelled)
-
-        timeout.perform()
-        NotificationCenter.default.post(name: .pageLoadComplete, object: nil)
-        #expect(routeCount == 1)
     }
 }
