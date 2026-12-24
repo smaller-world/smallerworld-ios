@@ -15,9 +15,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         configureHotwire()
 
         #if DEBUG
-        if SmallerWorld.isUITesting {
-            application.isIdleTimerDisabled = true
-        }
+            if SmallerWorld.isUITesting {
+                application.isIdleTimerDisabled = true
+            }
         #endif
 
         return true
@@ -31,9 +31,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     ) {
         let tokenString = deviceToken.map { String(format: "%02.2hhx", $0) }.joined()
         #if DEBUG
-        if SmallerWorld.isPushInvitationTesting {
-            PushInvitationTestProbe.record(token: tokenString)
-        }
+            if SmallerWorld.isPushInvitationTesting {
+                PushInvitationTestProbe.record(token: tokenString)
+            }
         #endif
         Log.app.info("Received token for remote notifications")
         NotificationCenter.default.post(name: .didReceiveDeviceToken, object: tokenString)
@@ -70,7 +70,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     private func styleApplication() {
         styleNavigationBar()
-//        UITabBar.appearance().standardAppearance = AppUI.tabBarAppearance()
+        //        UITabBar.appearance().standardAppearance = AppUI.tabBarAppearance()
     }
 
     private func styleNavigationBar() {
@@ -88,9 +88,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         Hotwire.config.makeCustomWebView = { configuration in
             configuration.websiteDataStore = SmallerWorld.websiteDataStore
 
+            // Don't explicitly request mobile site on Catalyst
+            #if targetEnvironment(macCatalyst)
+                configuration.defaultWebpagePreferences?.preferredContentMode = .recommended
+            #endif
+
             // For background videos
             configuration.allowsInlineMediaPlayback = true
             configuration.mediaTypesRequiringUserActionForPlayback = []
+
             let webView = WKWebView(frame: .zero, configuration: configuration)
             #if DEBUG
                 webView.isInspectable = true

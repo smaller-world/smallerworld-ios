@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "2AC03BE42EE74F0800D9CEAD"
-               BuildableName = "smallerworld.app"
+               BuildableName = "smaller world.app"
                BlueprintName = "smallerworld"
                ReferencedContainer = "container:smallerworld.xcodeproj">
             </BuildableReference>
@@ -58,7 +58,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "2AC03BE42EE74F0800D9CEAD"
-            BuildableName = "smallerworld.app"
+            BuildableName = "smaller world.app"
             BlueprintName = "smallerworld"
             ReferencedContainer = "container:smallerworld.xcodeproj">
          </BuildableReference>
@@ -75,7 +75,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "2AC03BE42EE74F0800D9CEAD"
-            BuildableName = "smallerworld.app"
+            BuildableName = "smaller world.app"
             BlueprintName = "smallerworld"
             ReferencedContainer = "container:smallerworld.xcodeproj">
          </BuildableReference>
