@@ -1,6 +1,6 @@
 import UIKit
 
-class AppUI {
+enum AppUI {
     static func navigationBarAppearance() -> UINavigationBarAppearance {
         let appearance = UINavigationBarAppearance()
         appearance.configureWithDefaultBackground()
